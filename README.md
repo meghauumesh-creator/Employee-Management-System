@@ -12,4 +12,4 @@
 
 #6. Report 2 - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report2SearchbyExperience.png
 
-#7. Report 3- http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report3Searchbyminimum Salary.png
+#7. Report 3- http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report3SearchbyminimumSalary.png
