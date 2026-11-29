@@ -8,8 +8,8 @@
 
 #4. Search Employee by ID - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/SearchEmployeeByID.png
 
-#5. Report 1 - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report 1- Searchbyprefix.png
+#5. Report 1 - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report1Searchbyprefix.png
 
-#6. Report 2 - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report 2- SearchbyExperience.png
+#6. Report 2 - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report2SearchbyExperience.png
 
-#7. Report 3- http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report 3- Searchbyminimum Salary.png
+#7. Report 3- http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report3Searchbyminimum Salary.png
