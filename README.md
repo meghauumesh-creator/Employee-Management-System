@@ -2,7 +2,7 @@
 
 #1. Dashboard - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Dashboard.png
 
-#2. Add Employee - github.com/meghauumesh-creator/Employee-Management-System/blob/main/Add Employee.png
+#2. Add Employee - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Add Employee.png
 
 #3. View Employee - github.com/meghauumesh-creator/Employee-Management-System/blob/main/View Employee.png
 
