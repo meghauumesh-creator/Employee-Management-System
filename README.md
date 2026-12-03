@@ -1,5 +1,4 @@
 # Employee-Management-System
-# **Employee Management System**
 
 A full-stack web-based mini project developed using Java, Spring Boot, Spring Data JPA, **H2 Database (no MySQL)**, HTML5, CSS3, Bootstrap 5 and JavaScript.
 
