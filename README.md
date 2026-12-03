@@ -111,8 +111,7 @@ Base URL: `/api/v1/employees`
 
 [Click here to open Employee Management System](https://employee-management-system-production-c9e8e423.up.railway.app/)
 
-##Project Output Screenshots
-# Employee Management System
+# Project Output Screenshots
 
 ## 1. Dashboard
 ![Dashboard](Dashboard.png)
