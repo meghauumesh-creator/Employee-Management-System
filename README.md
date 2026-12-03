@@ -89,12 +89,18 @@ Base URL: `/api/v1/employees`
 | Search by minimum salary | GET | `/api/v1/employees/reports/salary` |
 
 ## **Example JSON**
+
+### Example JSON
+
+```json
 {
   "empName": "Asha Kumar",
   "doj": "2026-11-20",
   "gender": "Female",
   "bsalary": 45000
 }
+```
+
 
 ## **Before Project Evaluation**
 
