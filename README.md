@@ -89,7 +89,6 @@ Base URL: `/api/v1/employees`
 | Search by minimum salary | GET | `/api/v1/employees/reports/salary` |
 
 ## **Example JSON**
-
 {
   "empName": "Asha Kumar",
   "doj": "2026-11-20",
@@ -111,7 +110,7 @@ Base URL: `/api/v1/employees`
 
 [Click here to open Employee Management System](https://employee-management-system-production-c9e8e423.up.railway.app/)
 
-# Project Output Screenshots
+## Project Output Screenshots
 
 ## 1. Dashboard
 ![Dashboard](Dashboard.png)
