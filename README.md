@@ -1,15 +1,24 @@
 # Employee-Management-System
 
-#1. Dashboard - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Dashboard.png
+# Employee Management System
 
-#2. Add Employee - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/AddEmployee.png
+## 1. Dashboard
+![Dashboard](Dashboard.png)
 
-#3. View Employee - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/ViewEmployee.png
+## 2. Add Employee
+![Add Employee](AddEmployee.png)
 
-#4. Search Employee by ID - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/SearchEmployeeByID.png
+## 3. View Employee
+![View Employee](ViewEmployee.png)
 
-#5. Report 1 - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report1Searchbyprefix.png
+## 4. Search Employee by ID
+![Search Employee](SearchEmployeeByID.png)
 
-#6. Report 2 - http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report2SearchbyExperience.png
+## 5. Report 1 - Search by Prefix
+![Report 1](Report1Searchbyprefix.png)
 
-#7. Report 3- http://github.com/meghauumesh-creator/Employee-Management-System/blob/main/Report3SearchbyminimumSalary.png
+## 6. Report 2 - Search by Experience
+![Report 2](Report2SearchbyExperience.png)
+
+## 7. Report 3 - Search by Minimum Salary
+![Report 3](Report3SearchbyMinimumSalary.png)
