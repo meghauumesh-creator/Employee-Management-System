@@ -88,15 +88,14 @@ Base URL: `/api/v1/employees`
 | Search by experience | GET | `/api/v1/employees/reports/experience` |
 | Search by minimum salary | GET | `/api/v1/employees/reports/salary` |
 
-## **Employee Details**
+## **Example JSON**
 
-Each employee record contains:
-
-- Employee Number (Auto-generated)
-- Employee Name
-- Date of Joining
-- Gender
-- Basic Salary
+{
+  "empName": "Asha Kumar",
+  "doj": "2026-11-20",
+  "gender": "Female",
+  "bsalary": 45000
+}
 
 ## **Before Project Evaluation**
 
