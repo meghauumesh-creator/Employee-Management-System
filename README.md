@@ -118,23 +118,26 @@ Base URL: `/api/v1/employees`
 
 ## Project Output Screenshots
 
+
+## Project Output Screenshots
+
 ### 1. Dashboard
-![Dashboard](Screenshot/Dashboard.png)
+![Dashboard](./Screenshot/Dashboard.png)
 
 ### 2. Add Employee
-![Add Employee](Screenshot/AddEmployee.png)
+![Add Employee](./Screenshot/AddEmployee.png)
 
 ### 3. View Employee
-![View Employee](Screenshot/ViewEmployee.png)
+![View Employee](./Screenshot/ViewEmployee.png)
 
 ### 4. Search Employee by ID
-![Search Employee](Screenshot/SearchEmployeeByID.png)
+![Search Employee by ID](./Screenshot/SearchEmployeeByID.png)
 
 ### 5. Report 1 - Search by Prefix
-![Report 1](Screenshot/Report1Searchbyprefix.png)
+![Search by Prefix](./Screenshot/Report1Searchbyprefix.png)
 
 ### 6. Report 2 - Search by Experience
-![Report 2](Screenshot/Report2SearchbyExperience.png)
+![Search by Experience](./Screenshot/Report2SearchbyExperience.png)
 
 ### 7. Report 3 - Search by Minimum Salary
-![Report 3](Screenshot/Report3SearchbyMinimumSalary.png)
+![Search by Minimum Salary](./Screenshot/Report3SearchbyMinimumSalary.png)
