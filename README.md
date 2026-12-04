@@ -119,7 +119,7 @@ Base URL: `/api/v1/employees`
 ## Project Output Screenshots
 
 ## 1. Dashboard
-![Dashboard](Dashboard.png)
+
 
 ## 2. Add Employee
 ![Add Employee](AddEmployee.png)
