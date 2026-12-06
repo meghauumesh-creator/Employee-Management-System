@@ -1,5 +1,8 @@
 
-/* GENERAL */
+/* =========================================
+   GENERAL
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,17 +11,29 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f2f2fb;
+    background: linear-gradient(
+        135deg,
+        #e0eaff 0%,
+        #e9e1ff 50%,
+        #f0e5ff 100%
+    ) !important;
+    background-attachment: fixed;
     color: #333;
     line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
 }
 
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
+
 header {
     width: 100%;
     text-align: center;
     padding: 25px 15px 18px;
     background: linear-gradient(120deg, #eef2ff, #f3e8ff);
+    position: relative;
 }
 
 header h1 {
@@ -36,7 +51,34 @@ header p {
     margin: 0 auto;
 }
 
-/* NAVIGATION */
+header::before {
+    content: "✦  ·  ✧";
+    position: absolute;
+    top: 12px;
+    left: 25px;
+    color: #7c3aed;
+    font-size: 24px;
+    letter-spacing: 8px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+header::after {
+    content: "✧  ·  ✦";
+    position: absolute;
+    bottom: 10px;
+    right: 25px;
+    color: #ec4899;
+    font-size: 24px;
+    letter-spacing: 8px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
 .navbar {
     background: linear-gradient(100deg, #183153, #4c1d95, #5b21b6) !important;
     padding: 14px 0;
@@ -88,15 +130,46 @@ header p {
     color: #fff !important;
 }
 
-/* MAIN */
+/* =========================================
+   MAIN
+========================================= */
+
 main.container {
     max-width: 1200px;
     min-height: 70vh;
     margin-top: 30px !important;
     margin-bottom: 30px;
+    position: relative;
 }
 
-/* SECTION VISIBILITY */
+main::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    left: -35px;
+    width: 7px;
+    height: 100px;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #2563eb, #7c3aed, #ec4899);
+    pointer-events: none;
+}
+
+main::after {
+    content: "";
+    position: absolute;
+    bottom: 35px;
+    right: -35px;
+    width: 7px;
+    height: 100px;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, #ec4899, #7c3aed, #2563eb);
+    pointer-events: none;
+}
+
+/* =========================================
+   SECTION VISIBILITY
+========================================= */
+
 .hidden {
     display: none !important;
 }
@@ -114,7 +187,10 @@ main > .section.hidden {
     display: none !important;
 }
 
-/* HEADINGS */
+/* =========================================
+   HEADINGS
+========================================= */
+
 h1, h2, h3, h4, h5 {
     color: #3b2678;
 }
@@ -135,7 +211,10 @@ h1, h2, h3, h4, h5 {
     color: #555;
 }
 
-/* DASHBOARD */
+/* =========================================
+   DASHBOARD
+========================================= */
+
 .dashboard-card {
     background-color: #fff;
     border-radius: 10px;
@@ -160,7 +239,10 @@ h1, h2, h3, h4, h5 {
     margin: 0;
 }
 
-/* FORMS */
+/* =========================================
+   FORMS
+========================================= */
+
 form {
     width: 100%;
 }
@@ -201,7 +283,49 @@ input[readonly] {
     cursor: not-allowed;
 }
 
-/* BUTTONS */
+/* =========================================
+   GENDER RADIO BUTTONS
+========================================= */
+
+.form-check {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 20px;
+    margin-bottom: 5px;
+    padding-left: 0;
+    min-height: 30px;
+}
+
+.form-check-input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0 7px 0 0;
+    float: none;
+    cursor: pointer;
+    border: 1px solid #7c3aed;
+    accent-color: #7c3aed;
+}
+
+.form-check-input[type="radio"]:checked {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+}
+
+.form-check-input[type="radio"]:focus {
+    box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.18);
+}
+
+.form-check-label {
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
 .btn {
     padding: 9px 18px;
     border-radius: 6px;
@@ -261,7 +385,10 @@ input[readonly] {
     color: #fff;
 }
 
-/* MESSAGES */
+/* =========================================
+   MESSAGES
+========================================= */
+
 #formMessage,
 #editMessage {
     margin-top: 15px;
@@ -273,7 +400,10 @@ input[readonly] {
     margin-top: 12px;
 }
 
-/* TABLES */
+/* =========================================
+   TABLES
+========================================= */
+
 .table-responsive {
     width: 100%;
     overflow-x: auto;
@@ -321,7 +451,10 @@ table {
     font-size: 13px;
 }
 
-/* SEARCH */
+/* =========================================
+   SEARCH
+========================================= */
+
 #searchResult {
     margin-top: 22px;
 }
@@ -334,7 +467,10 @@ table {
     display: none;
 }
 
-/* REPORTS */
+/* =========================================
+   REPORTS
+========================================= */
+
 .report-tabs {
     display: flex;
     justify-content: space-between;
@@ -389,13 +525,26 @@ table {
     display: none !important;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
+
 footer {
     background: linear-gradient(100deg, #183153, #4c1d95, #5b21b6);
     color: #fff;
     text-align: center;
     padding: 15px;
     margin-top: 30px;
+    position: relative;
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(
+        to right,
+        #2563eb,
+        #7c3aed,
+        #ec4899,
+        #7c3aed,
+        #2563eb
+    ) 1;
 }
 
 footer p {
@@ -403,8 +552,64 @@ footer p {
     margin: 0;
 }
 
-/* TABLET */
+footer::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 8%;
+    width: 45px;
+    height: 12px;
+    border-radius: 10px;
+    background: #2563eb;
+}
+
+footer::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 8%;
+    width: 45px;
+    height: 12px;
+    border-radius: 10px;
+    background: #ec4899;
+}
+
+/* =========================================
+   BACKGROUND DECORATIONS
+========================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 100px;
+    left: -85px;
+    width: 190px;
+    height: 190px;
+    border: 22px solid rgba(37, 99, 235, 0.12);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 30px;
+    right: -90px;
+    width: 210px;
+    height: 210px;
+    border: 25px solid rgba(236, 72, 153, 0.12);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 991px) {
+
     .navbar .navbar-nav {
         align-items: stretch;
         gap: 5px;
@@ -421,8 +626,12 @@ footer p {
     }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 768px) {
+
     header h1 {
         font-size: 29px;
     }
@@ -462,171 +671,7 @@ footer p {
     .table {
         min-width: 650px;
     }
-}
-/* =========================================
-   ATTRACTIVE PAGE EDGE DECORATIONS ONLY
-========================================= */
 
-/* Main page background decorations */
-body {
-    position: relative;
-    overflow-x: hidden;
-}
-
-/* Left top decorative corner */
-body::before {
-    content: "";
-    position: fixed;
-    top: 100px;
-    left: -85px;
-    width: 190px;
-    height: 190px;
-    border: 22px solid rgba(37, 99, 235, 0.12);
-    border-radius: 50%;
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Right bottom decorative corner */
-body::after {
-    content: "";
-    position: fixed;
-    bottom: 30px;
-    right: -90px;
-    width: 210px;
-    height: 210px;
-    border: 25px solid rgba(236, 72, 153, 0.12);
-    border-radius: 50%;
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Left side vertical decoration */
-main {
-    position: relative;
-}
-
-main::before {
-    content: "";
-    position: absolute;
-    top: 35px;
-    left: -35px;
-    width: 7px;
-    height: 100px;
-    border-radius: 10px;
-    background: linear-gradient(
-        to bottom,
-        #2563eb,
-        #7c3aed,
-        #ec4899
-    );
-    pointer-events: none;
-}
-
-/* Right side vertical decoration */
-main::after {
-    content: "";
-    position: absolute;
-    bottom: 35px;
-    right: -35px;
-    width: 7px;
-    height: 100px;
-    border-radius: 10px;
-    background: linear-gradient(
-        to bottom,
-        #ec4899,
-        #7c3aed,
-        #2563eb
-    );
-    pointer-events: none;
-}
-
-/* Decorative dots on the page edges */
-header {
-    position: relative;
-}
-
-header::before {
-    content: "✦  ·  ✧";
-    position: absolute;
-    top: 12px;
-    left: 25px;
-    color: #7c3aed;
-    font-size: 24px;
-    letter-spacing: 8px;
-    opacity: 0.65;
-    pointer-events: none;
-}
-
-header::after {
-    content: "✧  ·  ✦";
-    position: absolute;
-    bottom: 10px;
-    right: 25px;
-    color: #ec4899;
-    font-size: 24px;
-    letter-spacing: 8px;
-    opacity: 0.65;
-    pointer-events: none;
-}
-
-/* Bottom decorative border */
-footer {
-    position: relative;
-    border-top: 3px solid transparent;
-    border-image: linear-gradient(
-        to right,
-        #2563eb,
-        #7c3aed,
-        #ec4899,
-        #7c3aed,
-        #2563eb
-    ) 1;
-}
-
-/* BLUE + PURPLE PAGE BACKGROUND */
-
-body {
-    background: linear-gradient(
-        135deg,
-        #e0eaff 0%,
-        #e9e1ff 50%,
-        #f0e5ff 100%
-    ) !important;
-    background-attachment: fixed;
-}
-
-/* Keep the main content areas readable */
-.section {
-    background-color: #ffffff;
-}
-
-
-/* Small decorative corner lines */
-footer::before {
-    content: "";
-    position: absolute;
-    top: -9px;
-    left: 8%;
-    width: 45px;
-    height: 12px;
-    border-radius: 10px;
-    background: #2563eb;
-}
-
-footer::after {
-    content: "";
-    position: absolute;
-    top: -9px;
-    right: 8%;
-    width: 45px;
-    height: 12px;
-    border-radius: 10px;
-    background: #ec4899;
-}
-
-/* Mobile adjustment */
-@media (max-width: 768px) {
     body::before {
         width: 110px;
         height: 110px;
@@ -660,8 +705,12 @@ footer::after {
     }
 }
 
-/* SMALL MOBILE */
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 480px) {
+
     header {
         padding: 20px 10px;
     }
@@ -699,5 +748,13 @@ footer::after {
 
     .report-panel {
         padding: 15px;
+    }
+
+    .form-check {
+        margin-right: 12px;
+    }
+
+    .form-check-label {
+        font-size: 14px;
     }
 }

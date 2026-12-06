@@ -301,18 +301,39 @@ async function loadEmployees() {
     }
 }
 
+
 /* =====================================
    ADD EMPLOYEE
 ===================================== */
 
 async function addEmployee(event) {
+
+    console.log("ADD EMPLOYEE FUNCTION CALLED");
+
     event.preventDefault();
 
-    const empName = document.getElementById("empName").value.trim();
-    const doj = document.getElementById("doj").value;
-    const gender = document.getElementById("gender").value;
-    const salary = document.getElementById("bsalary").value.trim();
+    // Get input values
+    const nameInput = document.getElementById("empName");
+    const dateInput = document.getElementById("doj");
+    const salaryInput = document.getElementById("bsalary");
 
+    // Check HTML elements
+    if (!nameInput || !dateInput || !salaryInput) {
+        console.error("Add Employee input elements not found!");
+        alert("Form fields are missing. Please check the HTML IDs.");
+        return;
+    }
+
+    const empName = nameInput.value.trim();
+    const doj = dateInput.value;
+    const salary = salaryInput.value.trim();
+
+    // Get selected gender radio button
+    const gender = document.querySelector(
+        'input[name="gender"]:checked'
+    )?.value;
+
+    // Validate employee name
     if (!isValidName(empName)) {
         showMessage(
             "formMessage",
@@ -321,21 +342,34 @@ async function addEmployee(event) {
         return;
     }
 
+    // Validate date of joining
     if (!isValidDate(doj)) {
-        showMessage("formMessage", "Enter a valid date of joining!");
+        showMessage(
+            "formMessage",
+            "Enter a valid date of joining!"
+        );
         return;
     }
 
+    // Validate gender
     if (!gender) {
-        showMessage("formMessage", "Please select gender!");
+        showMessage(
+            "formMessage",
+            "Please select gender!"
+        );
         return;
     }
 
+    // Validate salary
     if (!isValidSalary(salary)) {
-        showMessage("formMessage", "Enter a valid salary!");
+        showMessage(
+            "formMessage",
+            "Enter a valid positive whole number for salary!"
+        );
         return;
     }
 
+    // Create employee object
     const employee = {
         empName: empName,
         doj: doj,
@@ -343,7 +377,11 @@ async function addEmployee(event) {
         bsalary: Number(salary)
     };
 
+    console.log("Employee data:", employee);
+
     try {
+
+        // Send POST request to Spring Boot API
         const response = await fetch(API, {
             method: "POST",
             headers: {
@@ -352,24 +390,35 @@ async function addEmployee(event) {
             body: JSON.stringify(employee)
         });
 
+        // Check API response
         if (!response.ok) {
             throw new Error(await getErrorMessage(response));
         }
 
         const savedEmployee = await response.json();
 
+        // Display success message
         showMessage(
             "formMessage",
-            `Employee Added Successfully! Employee ID: ${savedEmployee.empNo}`,
+            "Employee added successfully! Employee ID: " +
+            savedEmployee.empNo,
             "success"
         );
 
+        // Reset form
         document.getElementById("employeeForm").reset();
 
+        // Refresh employee table and dashboard
         await loadEmployees();
 
     } catch (error) {
-        showMessage("formMessage", error.message);
+
+        console.error("Add Employee Error:", error);
+
+        showMessage(
+            "formMessage",
+            error.message || "Unable to add employee!"
+        );
     }
 }
 
@@ -427,12 +476,18 @@ async function searchEmployee() {
     }
 }
 
+
 /* =====================================
    EDIT EMPLOYEE
 ===================================== */
 
 async function updateEmployee(id) {
+
     try {
+
+        console.log("Opening employee for editing:", id);
+
+        // Get employee details from Spring Boot API
         const response = await fetch(`${API}/${id}`);
 
         if (!response.ok) {
@@ -441,21 +496,61 @@ async function updateEmployee(id) {
 
         const employee = await response.json();
 
-        document.getElementById("editEmpNo").value = employee.empNo;
-        document.getElementById("editEmpName").value = employee.empName;
-        document.getElementById("editDoj").value = employee.doj;
-        document.getElementById("editGender").value = employee.gender;
-        document.getElementById("editBsalary").value = employee.bsalary;
+        // Get Edit Employee HTML elements
+        const empNoInput = document.getElementById("editEmpNo");
+        const empNameInput = document.getElementById("editEmpName");
+        const dojInput = document.getElementById("editDoj");
+        const salaryInput = document.getElementById("editBsalary");
 
-        document.getElementById("editDoj").max = getToday();
+        // Check whether all required elements exist
+        if (!empNoInput || !empNameInput || !dojInput || !salaryInput) {
 
+            console.error("Missing Edit Employee HTML element:", {
+                editEmpNo: !!empNoInput,
+                editEmpName: !!empNameInput,
+                editDoj: !!dojInput,
+                editBsalary: !!salaryInput
+            });
+
+            alert("Edit form fields are missing. Please check the HTML IDs.");
+            return;
+        }
+
+        // Fill employee details
+        empNoInput.value = employee.empNo;
+        empNameInput.value = employee.empName;
+        dojInput.value = employee.doj;
+        salaryInput.value = employee.bsalary;
+
+        // Select existing gender radio button
+        const genderRadios = document.querySelectorAll(
+            'input[name="editGender"]'
+        );
+
+        if (genderRadios.length === 0) {
+            console.error("Edit gender radio buttons not found!");
+            alert("Gender radio buttons are missing in the Edit form.");
+            return;
+        }
+
+        genderRadios.forEach(radio => {
+            radio.checked = radio.value === employee.gender;
+        });
+
+        // Prevent future joining dates
+        dojInput.max = getToday();
+
+        // Clear previous messages
         clearMessage("editMessage");
 
+        // Display Edit Employee section
         showSection("editEmployee");
 
     } catch (error) {
-        alert(error.message);
-        console.error("Open edit employee error:", error);
+
+        console.error("Open Edit Employee Error:", error);
+
+        alert("Unable to open employee for editing: " + error.message);
     }
 }
 

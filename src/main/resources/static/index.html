@@ -4,43 +4,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Employee Management System</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
 
+<!-- HEADER -->
 <header>
     <h1>Employee Management System</h1>
     <p>Manage employee records efficiently</p>
 </header>
 
+<!-- NAVIGATION -->
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navigationMenu" aria-controls="navigationMenu"
-                aria-expanded="false" aria-label="Toggle navigation">
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navigationMenu"
+                aria-controls="navigationMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navigationMenu">
+
             <ul class="navbar-nav">
+
                 <li class="nav-item">
-                    <button class="nav-link active" onclick="showSection('dashboard')">Dashboard</button>
+                    <button class="nav-link active"
+                            type="button"
+                            onclick="showSection('dashboard')">
+                        Dashboard
+                    </button>
                 </li>
+
                 <li class="nav-item">
-                    <button class="nav-link" onclick="showSection('add')">Add Employee</button>
+                    <button class="nav-link"
+                            type="button"
+                            onclick="showSection('add')">
+                        Add Employee
+                    </button>
                 </li>
+
                 <li class="nav-item">
-                    <button class="nav-link" onclick="showSection('view')">View Employees</button>
+                    <button class="nav-link"
+                            type="button"
+                            onclick="showSection('view')">
+                        View Employees
+                    </button>
                 </li>
+
                 <li class="nav-item">
-                    <button class="nav-link" onclick="showSection('search')">Search Employee</button>
+                    <button class="nav-link"
+                            type="button"
+                            onclick="showSection('search')">
+                        Search Employee
+                    </button>
                 </li>
+
                 <li class="nav-item">
-                    <button class="nav-link" onclick="showSection('reports')">Reports</button>
+                    <button class="nav-link"
+                            type="button"
+                            onclick="showSection('reports')">
+                        Reports
+                    </button>
                 </li>
+
             </ul>
         </div>
     </div>
@@ -50,68 +88,164 @@
 
     <!-- DASHBOARD -->
     <section id="dashboard" class="section">
+
         <h2>Dashboard</h2>
 
         <div class="dashboard-card">
+
             <h3>Total Employees</h3>
+
             <h2 id="totalEmployees">0</h2>
-            <button class="btn btn-primary mt-3" onclick="loadEmployees()">
+
+            <button type="button"
+                    class="btn btn-primary mt-3"
+                    onclick="loadEmployees()">
                 Refresh Dashboard
             </button>
+
         </div>
     </section>
 
+
     <!-- ADD EMPLOYEE -->
     <section id="add" class="section hidden">
+
         <h2>Add Employee</h2>
 
-        <form id="employeeForm">
+        <form id="employeeForm" onsubmit="addEmployee(event)">
+
+            <!-- Employee Name -->
             <div class="mb-3">
-                <label for="empName" class="form-label">Employee Name</label>
-                <input type="text" class="form-control" id="empName"
-                       placeholder="Enter employee name" maxlength="100"
-                       autocomplete="off" required>
+
+                <label for="empName" class="form-label">
+                    Employee Name
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="empName"
+                       placeholder="Enter employee name"
+                       maxlength="100"
+                       autocomplete="off"
+                       required>
+
             </div>
 
+            <!-- Date of Joining -->
             <div class="mb-3">
-                <label for="doj" class="form-label">Date of Joining</label>
-                <input type="date" class="form-control" id="doj" required>
+
+                <label for="doj" class="form-label">
+                    Date of Joining
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       id="doj"
+                       required>
+
             </div>
 
+            <!-- Gender Radio Buttons -->
             <div class="mb-3">
-                <label for="gender" class="form-label">Gender</label>
-                <select class="form-select" id="gender" required>
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                </select>
+
+                <label class="form-label d-block">
+                    Gender
+                </label>
+
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="gender"
+                           id="genderMale"
+                           value="Male"
+                           required>
+
+                    <label class="form-check-label"
+                           for="genderMale">
+                        Male
+                    </label>
+
+                </div>
+
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="gender"
+                           id="genderFemale"
+                           value="Female">
+
+                    <label class="form-check-label"
+                           for="genderFemale">
+                        Female
+                    </label>
+
+                </div>
+
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="gender"
+                           id="genderOther"
+                           value="Other">
+
+                    <label class="form-check-label"
+                           for="genderOther">
+                        Other
+                    </label>
+
+                </div>
+
             </div>
 
+            <!-- Basic Salary -->
             <div class="mb-3">
-                <label for="bsalary" class="form-label">Basic Salary</label>
-                <input type="text" class="form-control" id="bsalary"
-                       inputmode="numeric" autocomplete="off"
-                       placeholder="Enter basic salary" required>
+
+                <label for="bsalary" class="form-label">
+                    Basic Salary
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="bsalary"
+                       inputmode="numeric"
+                       autocomplete="off"
+                       placeholder="Enter basic salary"
+                       required>
+
             </div>
 
-            <button type="submit" class="btn btn-primary">Add Employee</button>
-            <button type="reset" class="btn btn-secondary">Reset</button>
+            <button type="submit" class="btn btn-primary">
+                Add Employee
+            </button>
+
+            <button type="reset" class="btn btn-secondary">
+                Reset
+            </button>
 
             <div id="formMessage"></div>
+
         </form>
     </section>
 
+
     <!-- VIEW EMPLOYEES -->
     <section id="view" class="section hidden">
+
         <h2>View Employees</h2>
 
-        <button class="btn btn-primary mb-3" onclick="loadEmployees()">
+        <button type="button"
+                class="btn btn-primary mb-3"
+                onclick="loadEmployees()">
             Refresh Employees
         </button>
 
         <div class="table-responsive">
+
             <table class="table table-bordered table-hover">
+
                 <thead>
                     <tr>
                         <th>Employee No</th>
@@ -124,180 +258,357 @@
                 </thead>
 
                 <tbody id="employeeTable">
+
                     <tr>
-                        <td colspan="6" class="text-center">Loading employees...</td>
+                        <td colspan="6" class="text-center">
+                            Loading employees...
+                        </td>
                     </tr>
+
                 </tbody>
+
             </table>
+
         </div>
     </section>
 
+
     <!-- EDIT EMPLOYEE -->
     <section id="editEmployee" class="section hidden">
+
         <h2>Edit Employee Details</h2>
 
-        <form id="editEmployeeForm">
+        <form id="editEmployeeForm"
+              onsubmit="saveUpdatedEmployee(event)">
+
+            <!-- Employee Number -->
             <div class="mb-3">
-                <label for="editEmpNo" class="form-label">Employee Number</label>
-                <input type="text" class="form-control" id="editEmpNo" readonly>
+
+                <label for="editEmpNo" class="form-label">
+                    Employee Number
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="editEmpNo"
+                       readonly>
+
             </div>
 
+            <!-- Employee Name -->
             <div class="mb-3">
-                <label for="editEmpName" class="form-label">Employee Name</label>
-                <input type="text" class="form-control" id="editEmpName"
-                       maxlength="100" autocomplete="off" required>
+
+                <label for="editEmpName" class="form-label">
+                    Employee Name
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="editEmpName"
+                       maxlength="100"
+                       autocomplete="off"
+                       required>
+
             </div>
 
+            <!-- Date of Joining -->
             <div class="mb-3">
-                <label for="editDoj" class="form-label">Date of Joining</label>
-                <input type="date" class="form-control" id="editDoj" required>
+
+                <label for="editDoj" class="form-label">
+                    Date of Joining
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       id="editDoj"
+                       required>
+
             </div>
 
+            <!-- Gender Radio Buttons -->
             <div class="mb-3">
-                <label for="editGender" class="form-label">Gender</label>
-                <select class="form-select" id="editGender" required>
-                    <option value="">Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
-                </select>
+
+                <label class="form-label d-block">
+                    Gender
+                </label>
+
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="editGender"
+                           id="editGenderMale"
+                           value="Male"
+                           required>
+
+                    <label class="form-check-label"
+                           for="editGenderMale">
+                        Male
+                    </label>
+
+                </div>
+
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="editGender"
+                           id="editGenderFemale"
+                           value="Female">
+
+                    <label class="form-check-label"
+                           for="editGenderFemale">
+                        Female
+                    </label>
+
+                </div>
+
+                <div class="form-check form-check-inline">
+
+                    <input class="form-check-input"
+                           type="radio"
+                           name="editGender"
+                           id="editGenderOther"
+                           value="Other">
+
+                    <label class="form-check-label"
+                           for="editGenderOther">
+                        Other
+                    </label>
+
+                </div>
+
             </div>
 
+            <!-- Basic Salary -->
             <div class="mb-3">
-                <label for="editBsalary" class="form-label">Basic Salary</label>
-                <input type="text" class="form-control" id="editBsalary"
-                       inputmode="numeric" autocomplete="off" required>
+
+                <label for="editBsalary" class="form-label">
+                    Basic Salary
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="editBsalary"
+                       inputmode="numeric"
+                       autocomplete="off"
+                       required>
+
             </div>
 
             <button type="submit" class="btn btn-success">
                 Update Employee
             </button>
 
-            <button type="button" class="btn btn-secondary" onclick="cancelEdit()">
+            <button type="button"
+                    class="btn btn-secondary"
+                    onclick="cancelEdit()">
                 Cancel
             </button>
 
             <div id="editMessage"></div>
+
         </form>
     </section>
 
+
     <!-- SEARCH EMPLOYEE -->
     <section id="search" class="section hidden">
+
         <h2>Search Employee</h2>
 
         <div class="row">
+
             <div class="col-md-6">
-                <label for="searchId" class="form-label">Enter Employee Number</label>
-                <input type="text" class="form-control" id="searchId"
-                       inputmode="numeric" autocomplete="off"
+
+                <label for="searchId" class="form-label">
+                    Enter Employee Number
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="searchId"
+                       inputmode="numeric"
+                       autocomplete="off"
                        placeholder="Enter employee number">
+
             </div>
 
             <div class="col-md-3 d-flex align-items-end">
-                <button class="btn btn-primary w-100" onclick="searchEmployee()">
+
+                <button type="button"
+                        class="btn btn-primary w-100"
+                        onclick="searchEmployee()">
                     Search
                 </button>
+
             </div>
+
         </div>
 
         <div id="searchResult"></div>
+
     </section>
+
 
     <!-- REPORTS -->
     <section id="reports" class="section hidden">
+
         <h2>Employee Reports</h2>
 
         <div class="report-tabs">
-            <button class="report-tab active"
+
+            <button type="button"
+                    class="report-tab active"
                     onclick="openReportTab('prefixReportTab', this)">
                 Name Prefix
             </button>
 
-            <button class="report-tab"
+            <button type="button"
+                    class="report-tab"
                     onclick="openReportTab('experienceReportTab', this)">
                 Experience
             </button>
 
-            <button class="report-tab"
+            <button type="button"
+                    class="report-tab"
                     onclick="openReportTab('salaryReportTab', this)">
                 Salary
             </button>
+
         </div>
+
 
         <!-- PREFIX REPORT -->
         <div id="prefixReportTab" class="report-panel">
+
             <h3>Search by Name Prefix</h3>
 
             <div class="row report-fields">
+
                 <div class="col-md-6">
-                    <label for="prefix" class="form-label">Enter Name Prefix</label>
-                    <input type="text" class="form-control" id="prefix"
-                           placeholder="Enter starting letters" autocomplete="off">
+
+                    <label for="prefix" class="form-label">
+                        Enter Name Prefix
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="prefix"
+                           placeholder="Enter starting letters"
+                           autocomplete="off">
+
                 </div>
 
                 <div class="col-md-3 d-flex align-items-end">
-                    <button class="btn btn-primary w-100" onclick="prefixReport()">
+
+                    <button type="button"
+                            class="btn btn-primary w-100"
+                            onclick="prefixReport()">
                         Generate Report
                     </button>
+
                 </div>
+
             </div>
 
             <div id="prefixResult"></div>
+
         </div>
+
 
         <!-- EXPERIENCE REPORT -->
         <div id="experienceReportTab" class="report-panel hidden">
+
             <h3>Search by Experience</h3>
 
             <div class="row report-fields">
+
                 <div class="col-md-6">
-                    <label for="years" class="form-label">Minimum Experience (Years)</label>
-                    <input type="text" class="form-control" id="years"
-                           inputmode="numeric" autocomplete="off"
+
+                    <label for="years" class="form-label">
+                        Minimum Experience (Years)
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="years"
+                           inputmode="numeric"
+                           autocomplete="off"
                            placeholder="Enter years">
+
                 </div>
 
                 <div class="col-md-3 d-flex align-items-end">
-                    <button class="btn btn-primary w-100" onclick="experienceReport()">
+
+                    <button type="button"
+                            class="btn btn-primary w-100"
+                            onclick="experienceReport()">
                         Generate Report
                     </button>
+
                 </div>
+
             </div>
 
             <div id="experienceResult"></div>
+
         </div>
+
 
         <!-- SALARY REPORT -->
         <div id="salaryReportTab" class="report-panel hidden">
+
             <h3>Search by Minimum Salary</h3>
 
             <div class="row report-fields">
+
                 <div class="col-md-6">
-                    <label for="minSalary" class="form-label">Minimum Salary</label>
-                    <input type="text" class="form-control" id="minSalary"
-                           inputmode="numeric" autocomplete="off"
+
+                    <label for="minSalary" class="form-label">
+                        Minimum Salary
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="minSalary"
+                           inputmode="numeric"
+                           autocomplete="off"
                            placeholder="Enter minimum salary">
+
                 </div>
 
                 <div class="col-md-3 d-flex align-items-end">
-                    <button class="btn btn-primary w-100" onclick="salaryReport()">
+
+                    <button type="button"
+                            class="btn btn-primary w-100"
+                            onclick="salaryReport()">
                         Generate Report
                     </button>
+
                 </div>
+
             </div>
 
             <div id="salaryResult"></div>
+
         </div>
+
     </section>
 
 </main>
 
+
+<!-- FOOTER -->
 <footer>
     <p>Employee Management System</p>
 </footer>
 
+
+<!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/script.js"></script>
+
+<script src="/script.js?v=3"></script>
 
 </body>
 </html>
