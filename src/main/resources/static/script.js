@@ -1,4 +1,3 @@
-
 const API = "/api/v1/employees";
 
 // Prevent duplicate submissions
@@ -11,7 +10,6 @@ let isUpdatingEmployee = false;
 
 function getToday() {
     const today = new Date();
-
     const year = today.getFullYear();
     const month = String(today.getMonth() + 1).padStart(2, "0");
     const day = String(today.getDate()).padStart(2, "0");
@@ -23,7 +21,6 @@ function formatDate(dateString) {
     if (!dateString) return "";
 
     const parts = dateString.split("-");
-
     if (parts.length !== 3) return dateString;
 
     return `${parts[2]}/${parts[1]}/${parts[0]}`;
@@ -94,7 +91,6 @@ function escapeHTML(value) {
 
 function showMessage(elementId, message, type = "danger") {
     const element = document.getElementById(elementId);
-
     if (!element) return;
 
     element.innerHTML = `
@@ -106,10 +102,7 @@ function showMessage(elementId, message, type = "danger") {
 
 function clearMessage(elementId) {
     const element = document.getElementById(elementId);
-
-    if (element) {
-        element.innerHTML = "";
-    }
+    if (element) element.innerHTML = "";
 }
 
 async function getErrorMessage(response) {
@@ -120,7 +113,6 @@ async function getErrorMessage(response) {
             data.error ||
             data.detail ||
             "Something went wrong.";
-
     } catch {
         return `Request failed. HTTP status: ${response.status}`;
     }
@@ -131,13 +123,11 @@ async function getErrorMessage(response) {
 ===================================== */
 
 function showSection(id) {
-
     document.querySelectorAll("main > .section").forEach(section => {
         section.classList.add("hidden");
     });
 
     const selectedSection = document.getElementById(id);
-
     if (!selectedSection) return;
 
     selectedSection.classList.remove("hidden");
@@ -150,9 +140,7 @@ function showSection(id) {
         `.navbar .nav-link[onclick="showSection('${id}')"]`
     );
 
-    if (activeLink) {
-        activeLink.classList.add("active");
-    }
+    if (activeLink) activeLink.classList.add("active");
 
     if (id === "dashboard" || id === "view") {
         loadEmployees();
@@ -160,6 +148,10 @@ function showSection(id) {
 
     if (id === "add") {
         document.getElementById("doj").max = getToday();
+    }
+
+    if (id === "editEmployee") {
+        document.getElementById("editDoj").max = getToday();
     }
 
     if (id === "reports") {
@@ -178,7 +170,6 @@ function showSection(id) {
 ===================================== */
 
 function resetReports() {
-
     document.getElementById("prefix").value = "";
     document.getElementById("years").value = "";
     document.getElementById("minSalary").value = "";
@@ -198,7 +189,6 @@ function resetReports() {
 ===================================== */
 
 function openReportTab(tabId, button) {
-
     document.querySelectorAll(".report-panel").forEach(panel => {
         panel.classList.add("hidden");
     });
@@ -213,9 +203,7 @@ function openReportTab(tabId, button) {
         selectedPanel.classList.remove("hidden");
     }
 
-    if (button) {
-        button.classList.add("active");
-    }
+    if (button) button.classList.add("active");
 }
 
 /* =====================================
@@ -223,7 +211,6 @@ function openReportTab(tabId, button) {
 ===================================== */
 
 function createEmployeeRow(employee) {
-
     const id = Number(employee.empNo);
 
     return `
@@ -233,17 +220,16 @@ function createEmployeeRow(employee) {
             <td>${escapeHTML(formatDate(employee.doj))}</td>
             <td>${escapeHTML(employee.gender)}</td>
             <td>₹${Number(employee.bsalary).toLocaleString("en-IN")}</td>
-
             <td>
                 <button type="button"
-                    class="btn btn-warning btn-sm"
-                    onclick="updateEmployee(${id})">
+                        class="btn btn-warning btn-sm"
+                        onclick="updateEmployee(${id})">
                     Edit
                 </button>
 
                 <button type="button"
-                    class="btn btn-danger btn-sm"
-                    onclick="deleteEmployee(${id})">
+                        class="btn btn-danger btn-sm"
+                        onclick="deleteEmployee(${id})">
                     Delete
                 </button>
             </td>
@@ -252,13 +238,10 @@ function createEmployeeRow(employee) {
 }
 
 function displayEmployees(employees, tableId = "employeeTable") {
-
     const table = document.getElementById(tableId);
-
     if (!table) return;
 
     if (!Array.isArray(employees) || employees.length === 0) {
-
         table.innerHTML = `
             <tr>
                 <td colspan="6" class="text-center">
@@ -266,7 +249,6 @@ function displayEmployees(employees, tableId = "employeeTable") {
                 </td>
             </tr>
         `;
-
         return;
     }
 
@@ -278,7 +260,6 @@ function displayEmployees(employees, tableId = "employeeTable") {
 ===================================== */
 
 async function loadEmployees() {
-
     const table = document.getElementById("employeeTable");
 
     if (table) {
@@ -292,7 +273,6 @@ async function loadEmployees() {
     }
 
     try {
-
         const response = await fetch(API);
 
         if (!response.ok) {
@@ -307,7 +287,6 @@ async function loadEmployees() {
         displayEmployees(employees);
 
     } catch (error) {
-
         if (table) {
             table.innerHTML = `
                 <tr>
@@ -327,10 +306,9 @@ async function loadEmployees() {
 ===================================== */
 
 async function addEmployee(event) {
-
     event.preventDefault();
 
-    // Prevent multiple submissions
+    // Stop a second submission while the first is processing
     if (isAddingEmployee) return;
 
     const nameInput = document.getElementById("empName");
@@ -341,7 +319,7 @@ async function addEmployee(event) {
     const doj = dateInput.value;
     const salary = salaryInput.value.trim();
 
-    // Correctly get selected gender radio button
+    // Correctly read selected gender radio button
     const gender = document.querySelector(
         'input[name="gender"]:checked'
     )?.value;
@@ -391,7 +369,6 @@ async function addEmployee(event) {
     }
 
     try {
-
         const response = await fetch(API, {
             method: "POST",
             headers: {
@@ -418,7 +395,6 @@ async function addEmployee(event) {
         await loadEmployees();
 
     } catch (error) {
-
         console.error("Add Employee Error:", error);
 
         showMessage(
@@ -427,7 +403,6 @@ async function addEmployee(event) {
         );
 
     } finally {
-
         isAddingEmployee = false;
 
         if (submitButton) {
@@ -442,7 +417,6 @@ async function addEmployee(event) {
 ===================================== */
 
 async function searchEmployee() {
-
     const id = document.getElementById("searchId").value.trim();
     const result = document.getElementById("searchResult");
 
@@ -457,7 +431,6 @@ async function searchEmployee() {
     }
 
     try {
-
         const response = await fetch(
             `${API}/${encodeURIComponent(id)}`
         );
@@ -481,7 +454,6 @@ async function searchEmployee() {
                             <th>Actions</th>
                         </tr>
                     </thead>
-
                     <tbody>
                         ${createEmployeeRow(employee)}
                     </tbody>
@@ -490,7 +462,6 @@ async function searchEmployee() {
         `;
 
     } catch (error) {
-
         showMessage("searchResult", error.message);
     }
 }
@@ -500,9 +471,7 @@ async function searchEmployee() {
 ===================================== */
 
 async function updateEmployee(id) {
-
     try {
-
         const response = await fetch(`${API}/${id}`);
 
         if (!response.ok) {
@@ -516,7 +485,7 @@ async function updateEmployee(id) {
         document.getElementById("editDoj").value = employee.doj;
         document.getElementById("editBsalary").value = employee.bsalary;
 
-        // Select the correct existing gender radio button
+        // Select the employee's existing gender
         document.querySelectorAll(
             'input[name="editGender"]'
         ).forEach(radio => {
@@ -530,9 +499,7 @@ async function updateEmployee(id) {
         showSection("editEmployee");
 
     } catch (error) {
-
         console.error("Open Edit Employee Error:", error);
-
         alert("Unable to open employee for editing: " + error.message);
     }
 }
@@ -542,17 +509,16 @@ async function updateEmployee(id) {
 ===================================== */
 
 async function saveUpdatedEmployee(event) {
-
     event.preventDefault();
 
-    // Prevent multiple update requests
+    // Stop duplicate update requests
     if (isUpdatingEmployee) return;
 
     const id = document.getElementById("editEmpNo").value;
     const empName = document.getElementById("editEmpName").value.trim();
     const doj = document.getElementById("editDoj").value;
 
-    // IMPORTANT: Get selected radio button, not an element with id editGender
+    // Correctly read selected edit gender radio button
     const gender = document.querySelector(
         'input[name="editGender"]:checked'
     )?.value;
@@ -609,7 +575,6 @@ async function saveUpdatedEmployee(event) {
     }
 
     try {
-
         const response = await fetch(`${API}/${id}`, {
             method: "PUT",
             headers: {
@@ -630,7 +595,6 @@ async function saveUpdatedEmployee(event) {
         alert("Employee details updated successfully!");
 
         document.getElementById("editEmployeeForm").reset();
-
         clearMessage("editMessage");
 
         showSection("view");
@@ -638,13 +602,10 @@ async function saveUpdatedEmployee(event) {
         await loadEmployees();
 
     } catch (error) {
-
         console.error("Update Employee Error:", error);
-
         showMessage("editMessage", error.message);
 
     } finally {
-
         isUpdatingEmployee = false;
 
         if (submitButton) {
@@ -659,11 +620,8 @@ async function saveUpdatedEmployee(event) {
 ===================================== */
 
 function cancelEdit() {
-
     clearMessage("editMessage");
-
     document.getElementById("editEmployeeForm").reset();
-
     showSection("view");
 }
 
@@ -672,9 +630,7 @@ function cancelEdit() {
 ===================================== */
 
 async function deleteEmployee(id) {
-
     try {
-
         const response = await fetch(`${API}/${id}`);
 
         if (!response.ok) {
@@ -692,9 +648,7 @@ async function deleteEmployee(id) {
             "Basic Salary: " + employee.bsalary + "\n\n" +
             "This action cannot be undone.";
 
-        if (!confirm(message)) {
-            return;
-        }
+        if (!confirm(message)) return;
 
         const deleteResponse = await fetch(`${API}/${id}`, {
             method: "DELETE"
@@ -709,7 +663,7 @@ async function deleteEmployee(id) {
         await loadEmployees();
 
     } catch (error) {
-
+        console.error("Delete Employee Error:", error);
         alert("Error: " + error.message);
     }
 }
@@ -719,26 +673,21 @@ async function deleteEmployee(id) {
 ===================================== */
 
 function showReport(employees, resultId) {
-
     const result = document.getElementById(resultId);
-
     if (!result) return;
 
     if (!Array.isArray(employees) || employees.length === 0) {
-
         result.innerHTML = `
             <div class="alert alert-warning">
                 No employees found.
             </div>
         `;
-
         return;
     }
 
     result.innerHTML = `
         <div class="table-responsive">
             <table class="table table-bordered table-hover">
-
                 <thead>
                     <tr>
                         <th>Employee No</th>
@@ -748,7 +697,6 @@ function showReport(employees, resultId) {
                         <th>Basic Salary</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     ${employees.map(employee => `
                         <tr>
@@ -760,7 +708,6 @@ function showReport(employees, resultId) {
                         </tr>
                     `).join("")}
                 </tbody>
-
             </table>
         </div>
     `;
@@ -771,7 +718,6 @@ function showReport(employees, resultId) {
 ===================================== */
 
 async function prefixReport() {
-
     const prefix = document.getElementById("prefix").value.trim();
 
     if (!prefix || !/^[\p{L}]+$/u.test(prefix)) {
@@ -783,7 +729,6 @@ async function prefixReport() {
     }
 
     try {
-
         const response = await fetch(
             `${API}/reports/prefix?letter=${encodeURIComponent(prefix)}`
         );
@@ -793,11 +738,9 @@ async function prefixReport() {
         }
 
         const employees = await response.json();
-
         showReport(employees, "prefixResult");
 
     } catch (error) {
-
         showMessage("prefixResult", error.message);
     }
 }
@@ -807,7 +750,6 @@ async function prefixReport() {
 ===================================== */
 
 async function experienceReport() {
-
     const years = document.getElementById("years").value.trim();
 
     if (
@@ -820,7 +762,6 @@ async function experienceReport() {
     }
 
     try {
-
         const response = await fetch(
             `${API}/reports/experience?years=${encodeURIComponent(years)}`
         );
@@ -830,11 +771,9 @@ async function experienceReport() {
         }
 
         const employees = await response.json();
-
         showReport(employees, "experienceResult");
 
     } catch (error) {
-
         showMessage("experienceResult", error.message);
     }
 }
@@ -844,7 +783,6 @@ async function experienceReport() {
 ===================================== */
 
 async function salaryReport() {
-
     const minSalary = document.getElementById("minSalary").value.trim();
 
     if (!isValidSalary(minSalary)) {
@@ -853,7 +791,6 @@ async function salaryReport() {
     }
 
     try {
-
         const response = await fetch(
             `${API}/reports/salary?minSalary=${encodeURIComponent(minSalary)}`
         );
@@ -863,11 +800,9 @@ async function salaryReport() {
         }
 
         const employees = await response.json();
-
         showReport(employees, "salaryResult");
 
     } catch (error) {
-
         showMessage("salaryResult", error.message);
     }
 }
@@ -879,7 +814,7 @@ async function salaryReport() {
 document.addEventListener("DOMContentLoaded", function () {
 
     // IMPORTANT:
-    // Do NOT add submit event listeners here.
+    // Do not add submit event listeners here.
     // Both forms already use inline onsubmit in index.html.
 
     // Name restrictions
