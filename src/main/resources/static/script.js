@@ -1,3 +1,4 @@
+
 const API = "/api/v1/employees";
 
 // Prevent duplicate submissions
@@ -21,6 +22,7 @@ function formatDate(dateString) {
     if (!dateString) return "";
 
     const parts = dateString.split("-");
+
     if (parts.length !== 3) return dateString;
 
     return `${parts[2]}/${parts[1]}/${parts[0]}`;
@@ -34,8 +36,9 @@ function isValidName(name) {
     return /^[\p{L}]+(?:\s+[\p{L}]+)*$/u.test(name.trim());
 }
 
+// Salary: positive whole number, maximum 8 digits
 function isValidSalary(salary) {
-    return /^\d+$/.test(String(salary)) &&
+    return /^\d{1,8}$/.test(String(salary)) &&
         Number(salary) > 0 &&
         Number.isSafeInteger(Number(salary));
 }
@@ -67,11 +70,18 @@ function restrictNameInput(input) {
     });
 }
 
-function restrictIntegerInput(input) {
+// Restrict numbers and optionally set maximum digits
+function restrictIntegerInput(input, maxDigits = null) {
     if (!input) return;
 
     input.addEventListener("input", function () {
-        this.value = this.value.replace(/\D/g, "");
+        let value = this.value.replace(/\D/g, "");
+
+        if (maxDigits !== null) {
+            value = value.slice(0, maxDigits);
+        }
+
+        this.value = value;
     });
 }
 
@@ -91,6 +101,7 @@ function escapeHTML(value) {
 
 function showMessage(elementId, message, type = "danger") {
     const element = document.getElementById(elementId);
+
     if (!element) return;
 
     element.innerHTML = `
@@ -102,7 +113,10 @@ function showMessage(elementId, message, type = "danger") {
 
 function clearMessage(elementId) {
     const element = document.getElementById(elementId);
-    if (element) element.innerHTML = "";
+
+    if (element) {
+        element.innerHTML = "";
+    }
 }
 
 async function getErrorMessage(response) {
@@ -113,6 +127,7 @@ async function getErrorMessage(response) {
             data.error ||
             data.detail ||
             "Something went wrong.";
+
     } catch {
         return `Request failed. HTTP status: ${response.status}`;
     }
@@ -128,6 +143,7 @@ function showSection(id) {
     });
 
     const selectedSection = document.getElementById(id);
+
     if (!selectedSection) return;
 
     selectedSection.classList.remove("hidden");
@@ -140,7 +156,9 @@ function showSection(id) {
         `.navbar .nav-link[onclick="showSection('${id}')"]`
     );
 
-    if (activeLink) activeLink.classList.add("active");
+    if (activeLink) {
+        activeLink.classList.add("active");
+    }
 
     if (id === "dashboard" || id === "view") {
         loadEmployees();
@@ -203,7 +221,9 @@ function openReportTab(tabId, button) {
         selectedPanel.classList.remove("hidden");
     }
 
-    if (button) button.classList.add("active");
+    if (button) {
+        button.classList.add("active");
+    }
 }
 
 /* =====================================
@@ -239,6 +259,7 @@ function createEmployeeRow(employee) {
 
 function displayEmployees(employees, tableId = "employeeTable") {
     const table = document.getElementById(tableId);
+
     if (!table) return;
 
     if (!Array.isArray(employees) || employees.length === 0) {
@@ -308,7 +329,7 @@ async function loadEmployees() {
 async function addEmployee(event) {
     event.preventDefault();
 
-    // Stop a second submission while the first is processing
+    // Prevent duplicate submission
     if (isAddingEmployee) return;
 
     const nameInput = document.getElementById("empName");
@@ -319,10 +340,12 @@ async function addEmployee(event) {
     const doj = dateInput.value;
     const salary = salaryInput.value.trim();
 
-    // Correctly read selected gender radio button
+    // Read selected gender radio button
     const gender = document.querySelector(
         'input[name="gender"]:checked'
     )?.value;
+
+    clearMessage("formMessage");
 
     if (!isValidName(empName)) {
         showMessage(
@@ -333,7 +356,10 @@ async function addEmployee(event) {
     }
 
     if (!isValidDate(doj)) {
-        showMessage("formMessage", "Enter a valid date of joining!");
+        showMessage(
+            "formMessage",
+            "Enter a valid date of joining. Future dates are not allowed!"
+        );
         return;
     }
 
@@ -345,7 +371,7 @@ async function addEmployee(event) {
     if (!isValidSalary(salary)) {
         showMessage(
             "formMessage",
-            "Enter a valid positive whole number for salary!"
+            "Enter a positive whole number for salary (maximum 8 digits)!"
         );
         return;
     }
@@ -485,7 +511,7 @@ async function updateEmployee(id) {
         document.getElementById("editDoj").value = employee.doj;
         document.getElementById("editBsalary").value = employee.bsalary;
 
-        // Select the employee's existing gender
+        // Select existing gender
         document.querySelectorAll(
             'input[name="editGender"]'
         ).forEach(radio => {
@@ -494,12 +520,17 @@ async function updateEmployee(id) {
 
         document.getElementById("editDoj").max = getToday();
 
+        // Apply 8-digit restriction to edit salary
+        document.getElementById("editBsalary").value =
+            String(employee.bsalary).slice(0, 8);
+
         clearMessage("editMessage");
 
         showSection("editEmployee");
 
     } catch (error) {
         console.error("Open Edit Employee Error:", error);
+
         alert("Unable to open employee for editing: " + error.message);
     }
 }
@@ -511,19 +542,21 @@ async function updateEmployee(id) {
 async function saveUpdatedEmployee(event) {
     event.preventDefault();
 
-    // Stop duplicate update requests
+    // Prevent duplicate update requests
     if (isUpdatingEmployee) return;
 
     const id = document.getElementById("editEmpNo").value;
     const empName = document.getElementById("editEmpName").value.trim();
     const doj = document.getElementById("editDoj").value;
 
-    // Correctly read selected edit gender radio button
+    // Read selected edit gender radio button
     const gender = document.querySelector(
         'input[name="editGender"]:checked'
     )?.value;
 
     const bsalary = document.getElementById("editBsalary").value.trim();
+
+    clearMessage("editMessage");
 
     if (!isValidName(empName)) {
         showMessage(
@@ -534,7 +567,10 @@ async function saveUpdatedEmployee(event) {
     }
 
     if (!isValidDate(doj)) {
-        showMessage("editMessage", "Please enter a valid date of joining.");
+        showMessage(
+            "editMessage",
+            "Please enter a valid date of joining."
+        );
         return;
     }
 
@@ -546,7 +582,7 @@ async function saveUpdatedEmployee(event) {
     if (!isValidSalary(bsalary)) {
         showMessage(
             "editMessage",
-            "Please enter a valid positive whole number for basic salary."
+            "Please enter a positive whole number for basic salary (maximum 8 digits)."
         );
         return;
     }
@@ -595,14 +631,15 @@ async function saveUpdatedEmployee(event) {
         alert("Employee details updated successfully!");
 
         document.getElementById("editEmployeeForm").reset();
+
         clearMessage("editMessage");
 
+        // This also reloads employees through showSection()
         showSection("view");
-
-        await loadEmployees();
 
     } catch (error) {
         console.error("Update Employee Error:", error);
+
         showMessage("editMessage", error.message);
 
     } finally {
@@ -621,7 +658,9 @@ async function saveUpdatedEmployee(event) {
 
 function cancelEdit() {
     clearMessage("editMessage");
+
     document.getElementById("editEmployeeForm").reset();
+
     showSection("view");
 }
 
@@ -664,6 +703,7 @@ async function deleteEmployee(id) {
 
     } catch (error) {
         console.error("Delete Employee Error:", error);
+
         alert("Error: " + error.message);
     }
 }
@@ -674,6 +714,7 @@ async function deleteEmployee(id) {
 
 function showReport(employees, resultId) {
     const result = document.getElementById(resultId);
+
     if (!result) return;
 
     if (!Array.isArray(employees) || employees.length === 0) {
@@ -738,6 +779,7 @@ async function prefixReport() {
         }
 
         const employees = await response.json();
+
         showReport(employees, "prefixResult");
 
     } catch (error) {
@@ -771,6 +813,7 @@ async function experienceReport() {
         }
 
         const employees = await response.json();
+
         showReport(employees, "experienceResult");
 
     } catch (error) {
@@ -800,6 +843,7 @@ async function salaryReport() {
         }
 
         const employees = await response.json();
+
         showReport(employees, "salaryResult");
 
     } catch (error) {
@@ -813,18 +857,19 @@ async function salaryReport() {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // IMPORTANT:
-    // Do not add submit event listeners here.
-    // Both forms already use inline onsubmit in index.html.
+    // Do not add form submit listeners here.
+    // HTML already uses inline onsubmit handlers.
 
     // Name restrictions
     restrictNameInput(document.getElementById("empName"));
     restrictNameInput(document.getElementById("editEmpName"));
     restrictNameInput(document.getElementById("prefix"));
 
-    // Number restrictions
-    restrictIntegerInput(document.getElementById("bsalary"));
-    restrictIntegerInput(document.getElementById("editBsalary"));
+    // Salary restrictions: maximum 8 digits
+    restrictIntegerInput(document.getElementById("bsalary"), 8);
+    restrictIntegerInput(document.getElementById("editBsalary"), 8);
+
+    // Other number restrictions
     restrictIntegerInput(document.getElementById("searchId"));
     restrictIntegerInput(document.getElementById("years"));
     restrictIntegerInput(document.getElementById("minSalary"));
@@ -836,7 +881,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Open Dashboard initially
     showSection("dashboard");
 
-    // Open first report tab initially
+    // Open first report tab
     openReportTab(
         "prefixReportTab",
         document.querySelector(".report-tab")
